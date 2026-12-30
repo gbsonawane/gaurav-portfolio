@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown, Mail } from 'lucide-react'
 import { useState } from 'react'
 import { GitHubIcon, LinkedInIcon } from './icons/BrandIcons.jsx'
-import { aboutHighlights, links, profile } from '../data/portfolio.js'
+import { links, profile } from '../data/portfolio.js'
 import DataField from './DataField.jsx'
 import RotatingText from './RotatingText.jsx'
 
@@ -41,17 +41,17 @@ export default function Hero() {
       className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
     >
       <DataField cursor={cursor} />
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)]">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-5 py-12 sm:gap-10 sm:px-8 sm:py-16 md:grid-cols-[minmax(0,1.15fr)_minmax(13rem,0.75fr)] md:gap-10 lg:gap-14">
         <div className="max-w-2xl">
           <motion.p {...fade(0)} className="font-mono text-sm tracking-wide text-accent">
-            Hi, I'm
+            {profile.greeting}
           </motion.p>
           <motion.h1
             {...fade(0.05)}
             id="hero-title"
             className="mt-3 text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl"
           >
-            {profile.name}
+            {profile.displayName}
           </motion.h1>
           <motion.p {...fade(0.15)} className="mt-6 text-2xl font-medium sm:text-3xl">
             <RotatingText words={profile.roles} />
@@ -59,8 +59,11 @@ export default function Hero() {
           <motion.p {...fade(0.22)} className="mt-6 max-w-lg text-lg text-muted">
             {profile.pitch}
           </motion.p>
+          <motion.p {...fade(0.26)} className="mt-4 text-sm font-medium tracking-wide text-accent sm:text-base">
+            {profile.experience}
+          </motion.p>
 
-          <motion.div {...fade(0.3)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <motion.div {...fade(0.3)} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
             <motion.a
               href="#projects"
               whileHover={reduced ? undefined : { y: -2 }}
@@ -106,21 +109,21 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <motion.aside
-          {...fade(0.28)}
-          className="hidden rounded-2xl border border-line bg-card/80 p-6 shadow-[0_20px_50px_-32px_var(--glow-cyan)] lg:block"
+        <motion.figure
+          {...fade(0.2)}
+          className="mx-auto w-full max-w-[15.5rem] sm:max-w-[17.5rem] md:mx-0 md:max-w-none md:justify-self-end"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Current focus</p>
-          <p className="mt-3 text-lg font-medium">{profile.title}</p>
-          <p className="mt-2 text-sm text-muted">{profile.focus}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {aboutHighlights.map((item) => (
-              <li key={item} className="rounded-md border border-line px-2.5 py-1 text-sm text-muted">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </motion.aside>
+          <div className="overflow-hidden rounded-[20px] border border-line bg-card shadow-[0_18px_40px_-26px_rgba(0,0,0,0.55)] ring-1 ring-accent/15">
+            <img
+              src={profile.photo}
+              alt={profile.photoAlt}
+              width={512}
+              height={512}
+              decoding="async"
+              className="aspect-[4/5] w-full object-cover object-[center_18%]"
+            />
+          </div>
+        </motion.figure>
       </div>
 
       <motion.a

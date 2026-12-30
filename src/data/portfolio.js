@@ -12,8 +12,13 @@ export const site = {
 export const profile = {
   name: 'Gaurav Baban Sonawane',
   shortName: 'Gaurav Sonawane',
+  displayName: 'Gaurav',
+  greeting: "I'm Gaurav",
   title: 'AI-Focused Data Engineer',
   focus: 'GenAI, RAG, Python, AWS',
+  experience: '1.7+ Years of Professional Experience',
+  photo: '/gaurav-profile.png',
+  photoAlt: 'Gaurav Sonawane – Professional Profile Photo',
   // Rotates in the hero. Keep it short - these are roles the work below supports.
   roles: ['AI Engineer', 'GenAI Developer', 'Data Engineer'],
   location: 'Pune, Maharashtra',
