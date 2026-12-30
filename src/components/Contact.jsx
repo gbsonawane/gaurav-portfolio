@@ -109,16 +109,6 @@ export default function Contact() {
           </motion.a>
         </li>
       </motion.ul>
-
-      <motion.a
-        {...fadeUp(reduced, 0.2)}
-        href={`mailto:${links.email}`}
-        whileHover={reduced ? undefined : { y: -2 }}
-        className="mt-12 inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-6 py-3.5 font-medium text-bg transition-all hover:brightness-110"
-      >
-        <Mail className="size-5" aria-hidden="true" />
-        Say hello
-      </motion.a>
     </Section>
   )
 }
