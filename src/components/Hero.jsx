@@ -53,10 +53,7 @@ export default function Hero() {
           >
             {profile.displayName}
           </motion.h1>
-          <motion.p {...fade(0.1)} className="mt-3 text-base font-medium tracking-wide text-accent sm:text-lg">
-            {profile.expertise}
-          </motion.p>
-          <motion.p {...fade(0.15)} className="mt-5 text-2xl font-medium sm:text-3xl">
+          <motion.p {...fade(0.15)} className="mt-6 text-2xl font-medium sm:text-3xl">
             <RotatingText words={profile.roles} />
           </motion.p>
           <motion.p {...fade(0.22)} className="mt-6 max-w-lg text-lg text-muted">

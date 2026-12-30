@@ -41,11 +41,16 @@ export default function Navbar() {
     >
       <nav aria-label="Main" className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex h-16 items-center justify-between gap-6">
-          <a href="#top" onClick={() => setOpen(false)} className="whitespace-nowrap font-display text-lg font-semibold">
-            {profile.shortName}
+          <a href="#top" onClick={() => setOpen(false)} className="shrink-0 text-left">
+            <span className="block whitespace-nowrap font-display text-base font-semibold leading-tight sm:text-lg">
+              {profile.shortName}
+            </span>
+            <span className="mt-0.5 block whitespace-nowrap text-[11px] font-medium tracking-wide text-accent sm:text-xs">
+              {profile.expertise}
+            </span>
           </a>
-          <div className="flex items-center gap-1 md:gap-5">
-            <ul className="hidden gap-1 md:flex">
+          <div className="flex items-center gap-1 lg:gap-5">
+            <ul className="hidden gap-1 lg:flex">
               {nav.map(({ id, label }) => (
                 <li key={id} className="relative">
                   <a
@@ -71,7 +76,7 @@ export default function Navbar() {
               href={profile.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-line px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent md:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-line px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent lg:inline-flex"
             >
               <ExternalLink className="size-4" aria-hidden="true" />
               View Resume
@@ -83,7 +88,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen(!open)}
-              className="-mr-3 grid size-11 place-items-center md:hidden"
+              className="-mr-3 grid size-11 place-items-center lg:hidden"
             >
               {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
               <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
@@ -99,7 +104,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: reduced ? 0.01 : 0.25, ease: [0.2, 0.7, 0.2, 1] }}
-            className="overflow-hidden border-t border-line md:hidden"
+            className="overflow-hidden border-t border-line lg:hidden"
           >
             <ul className="px-5 py-3 sm:px-8">
               {nav.map(({ id, label }) => (
