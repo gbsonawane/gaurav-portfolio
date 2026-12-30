@@ -19,7 +19,6 @@ export const profile = {
   experience: '1.7 Years',
   experienceLabel: 'Professional Experience',
   expertise: 'Python · SQL · AI',
-  expertiseLabel: 'Data Engineering & AI',
   photo: '/gaurav-profile.png',
   photoAlt: 'Gaurav Sonawane – Professional Profile Photo',
   // Rotates in the hero. Keep it short - these are roles the work below supports.

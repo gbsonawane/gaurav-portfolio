@@ -53,25 +53,20 @@ export default function Hero() {
           >
             {profile.displayName}
           </motion.h1>
-          <motion.p {...fade(0.15)} className="mt-6 text-2xl font-medium sm:text-3xl">
+          <motion.p {...fade(0.1)} className="mt-3 text-base font-medium tracking-wide text-accent sm:text-lg">
+            {profile.expertise}
+          </motion.p>
+          <motion.p {...fade(0.15)} className="mt-5 text-2xl font-medium sm:text-3xl">
             <RotatingText words={profile.roles} />
           </motion.p>
           <motion.p {...fade(0.22)} className="mt-6 max-w-lg text-lg text-muted">
             {profile.pitch}
           </motion.p>
-          <motion.div {...fade(0.26)} className="mt-6 grid grid-cols-2 gap-4 sm:mt-7 sm:gap-8">
-            <div className="min-w-0">
-              <p className="font-display text-xl font-semibold tracking-tight text-accent sm:text-2xl lg:text-3xl">
-                {profile.experience}
-              </p>
-              <p className="mt-1 text-xs font-medium tracking-wide text-muted sm:text-sm">{profile.experienceLabel}</p>
-            </div>
-            <div className="min-w-0">
-              <p className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl lg:text-3xl">
-                {profile.expertise}
-              </p>
-              <p className="mt-1 text-xs font-medium tracking-wide text-muted sm:text-sm">{profile.expertiseLabel}</p>
-            </div>
+          <motion.div {...fade(0.26)} className="mt-5">
+            <p className="font-display text-2xl font-semibold tracking-tight text-accent sm:text-3xl">
+              {profile.experience}
+            </p>
+            <p className="mt-1 text-sm font-medium tracking-wide text-muted">{profile.experienceLabel}</p>
           </motion.div>
 
           <motion.div {...fade(0.3)} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
