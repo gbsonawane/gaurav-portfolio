@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Download, Menu, X } from 'lucide-react'
+import { ExternalLink, Menu, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { nav, profile } from '../data/portfolio.js'
 import useActiveSection from '../hooks/useActiveSection.js'
@@ -69,11 +69,12 @@ export default function Navbar() {
             </ul>
             <a
               href={profile.resume}
-              download={profile.resumeFileName}
-              className="hidden items-center gap-1.5 rounded-md border border-line px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent md:inline-flex"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-line px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent md:inline-flex"
             >
-              <Download className="size-4" aria-hidden="true" />
-              Resume
+              <ExternalLink className="size-4" aria-hidden="true" />
+              View Resume
             </a>
             <ThemeToggle />
             <button
@@ -115,12 +116,13 @@ export default function Navbar() {
               <li className="pt-1">
                 <a
                   href={profile.resume}
-                  download={profile.resumeFileName}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
                   className="inline-flex items-center gap-1.5 py-3 text-lg text-accent"
                 >
-                  <Download className="size-4" aria-hidden="true" />
-                  Download Resume
+                  <ExternalLink className="size-4" aria-hidden="true" />
+                  View Resume
                 </a>
               </li>
             </ul>
