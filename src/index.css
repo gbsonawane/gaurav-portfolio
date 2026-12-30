@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111c32;
+  --card: #162238;
+  --line: rgba(148, 163, 184, 0.15);
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+  --accent-2: #8b5cf6;
+  --glow-cyan: rgba(34, 211, 238, 0.18);
+  --glow-violet: rgba(139, 92, 246, 0.16);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #f1f5f9;
+  --card: #ffffff;
+  --line: rgba(15, 23, 42, 0.12);
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #0e7490;
+  --accent-2: #6d28d9;
+  --glow-cyan: rgba(14, 116, 144, 0.12);
+  --glow-violet: rgba(109, 40, 217, 0.1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background:
+      radial-gradient(1100px 520px at 8% -8%, var(--glow-cyan), transparent 58%),
+      radial-gradient(900px 480px at 100% 0%, var(--glow-violet), transparent 52%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .glow-hover {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .glow-hover:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 10px 28px -18px var(--glow-cyan);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .contact-wash {
+    background:
+      radial-gradient(700px 280px at 12% 20%, var(--glow-cyan), transparent 60%),
+      radial-gradient(640px 260px at 90% 80%, var(--glow-violet), transparent 58%),
+      var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-grid-drift {
+    animation: grid-drift 28s linear infinite;
+  }
+
+  .border-sheen {
+    background-size: 220% 220%;
+    animation: sheen 7s linear infinite;
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes sheen {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
