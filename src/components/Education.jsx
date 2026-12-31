@@ -34,20 +34,18 @@ export default function Education() {
                 key={name}
                 variants={staggerItem(reduced)}
                 whileHover={reduced ? undefined : { y: -3 }}
-                className="glow-hover rounded-xl border border-line bg-card p-5"
+                className={url ? undefined : 'glow-hover rounded-xl border border-line bg-card p-5'}
               >
                 {url ? (
                   <a
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 hover:text-accent"
+                    aria-label={`View ${name} from ${issuer}`}
+                    className="glow-hover block cursor-pointer rounded-xl border border-line bg-card p-5 hover:text-accent"
                   >
-                    <span>
-                      <span className="block text-lg font-medium">{name}</span>
-                      <span className="block text-muted">{issuer}</span>
-                    </span>
-                    <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
+                    <span className="block text-lg font-medium">{name}</span>
+                    <span className="block text-muted">{issuer}</span>
                   </a>
                 ) : (
                   <>

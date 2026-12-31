@@ -192,7 +192,11 @@ export const projects = [
 // see the `url` field below.
 export const certifications = [
   { name: 'Data Engineer', issuer: 'DataCamp', url: null },
-  { name: 'Certificate of Appreciation', issuer: 'Salt Technologies', url: null },
+  {
+    name: 'Certificate of Appreciation',
+    issuer: 'Salt Technologies',
+    url: '/Certificate%20of%20Appreciation.png',
+  },
 ]
 
 export const education = [
