@@ -191,11 +191,20 @@ export const projects = [
 // links are only added here once they're confirmed live on that profile -
 // see the `url` field below.
 export const certifications = [
-  { name: 'Data Engineer', issuer: 'DataCamp', url: null },
   {
     name: 'Certificate of Appreciation',
     issuer: 'Salt Technologies',
     url: '/Certificate%20of%20Appreciation.png',
+  },
+  {
+    name: 'Data Engineer in Python',
+    issuer: 'DataCamp',
+    url: '/Data_Engineer_in_Python.png',
+  },
+  {
+    name: 'Associate Data Engineer in SQL',
+    issuer: 'DataCamp',
+    url: '/Data_Engineer_in_SQL.png',
   },
 ]
 
