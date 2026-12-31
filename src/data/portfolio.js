@@ -83,7 +83,7 @@ export const skills = [
 export const experience = [
   {
     company: 'Salt Technologies',
-    url: 'https://www.salt-tech.com/',
+    url: 'https://www.salttechno.com/',
     location: 'Pune',
     roles: [
       {
