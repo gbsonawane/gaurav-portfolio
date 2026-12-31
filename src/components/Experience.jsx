@@ -68,10 +68,23 @@ export default function Experience() {
   return (
     <Section id="experience" eyebrow="Experience" title="Where I've worked" tone="surface">
       <div className="space-y-12">
-        {experience.map(({ company, location, roles }) => (
+        {experience.map(({ company, url, location, roles }) => (
           <motion.div key={company} {...fadeUp(reduced)}>
             <div className="mb-5 flex items-baseline gap-3">
-              <h3 className="text-2xl font-semibold">{company}</h3>
+              <h3 className="text-2xl font-semibold">
+                {url ? (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cursor-pointer transition-colors hover:text-accent hover:underline"
+                  >
+                    {company}
+                  </a>
+                ) : (
+                  company
+                )}
+              </h3>
               <span className="text-muted">{location}</span>
             </div>
             <ol>
