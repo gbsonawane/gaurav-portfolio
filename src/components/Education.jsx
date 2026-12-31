@@ -63,7 +63,7 @@ export default function Education() {
             Education
           </h3>
           <motion.ul {...stagger(reduced)} className="space-y-3">
-            {education.map(({ degree, school, location, year }) => (
+            {education.map(({ degree, school, url, location, year }) => (
               <motion.li
                 key={degree}
                 variants={staggerItem(reduced)}
@@ -72,7 +72,19 @@ export default function Education() {
               >
                 <p className="text-lg font-medium">{degree}</p>
                 <p className="text-muted">
-                  {school}, {year}
+                  {url ? (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-pointer transition-colors hover:text-accent hover:underline"
+                    >
+                      {school}
+                    </a>
+                  ) : (
+                    school
+                  )}
+                  , {year}
                 </p>
                 {location && (
                   <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">

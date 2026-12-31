@@ -212,6 +212,7 @@ export const education = [
   {
     degree: 'B.E. Electronics & Telecommunication',
     school: 'P.E.S. Modern College of Engineering',
+    url: 'https://www.moderncoe.edu.in/',
     location: 'Pune, Maharashtra',
     year: '2024',
   },
